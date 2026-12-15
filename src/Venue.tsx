@@ -1,10 +1,8 @@
 import { useState } from 'react'
-import Congestion from './Congestion'
 import VenueArt from './VenueArt'
 import Weather from './Weather'
-import { toast } from './toast'
 import {
-  FEE, FLOORS, MEMBER_FEE, TIMES, VENUES, floorName, mapLink, nextSlot, openSpots, reservedCount, startOf, toDate,
+  FEE, FLOORS, MEMBER_FEE, TIMES, VENUES, floorName, mapLink, nextSlot, openSpots, reservedCount, toDate,
   type Reservation, type VenueId,
 } from './logic'
 
@@ -21,7 +19,7 @@ export default function Venue({ id, list, ratio, now, start, home }: Props) {
   const place = VENUES.find((v) => v.id === id)!
   const slot = nextSlot(now)
   const [date, setDate] = useState(slot.date)
-  const [time, setTime] = useState(slot.time)
+  const [time] = useState(slot.time)
   const open = openSpots(id, ratio, list, now)
 
   return (
@@ -50,8 +48,6 @@ export default function Venue({ id, list, ratio, now, start, home }: Props) {
         </label>
         <Weather date={date} />
       </section>
-      <Congestion venue={id} date={date} time={time} ratio={ratio} list={list} now={now}
-        onPick={(t) => (startOf(date, t) > now ? setTime(t) : toast('이미 지난 시각이에요.'))} />
 
       <div className="place-cta">
         <button className="primary" onClick={() => start(id, { date, time })}>

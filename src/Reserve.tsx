@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import PayPicker, { EMPTY_PAYMENT, payError, payLabel } from './PayPicker'
-import Congestion from './Congestion'
 import { useStored } from './storage'
 import ParkingMap, { TEXT, zoneOf } from './ParkingMap'
 import Ticket from './Ticket'
@@ -157,8 +156,6 @@ export default function Reserve({ member, initial, venue, setVenue, list, ratio,
                 </label>
               </section>
               <Weather date={date} />
-              <Congestion venue={venue} date={date} time={time} ratio={ratio} list={list} now={now}
-                onPick={(t) => { setTime(t); setSpot(null); setError('') }} />
             </>
           )}
 
